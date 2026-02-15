@@ -1,0 +1,21 @@
+# Comandos del Coordinador
+# Última actualización: 2026-02-14 06:22 UTC
+
+## Estado de Sincronización
+FASE_ACTUAL: INICIALIZACION
+AGENTE_ACTIVO: NINGUNO
+
+## Secuencia de Ejecución
+1. Agente 2 (Backend/Auth) - AUTORIZADO para iniciar análisis
+2. Agente 3 (DB/Session) - EN_ESPERA
+3. Agente 1 (UI/Frontend) - EN_ESPERA
+
+## Comandos Pendientes
+AGENTE_LOGIN_2: INICIAR_ANALISIS
+
+## Notas
+- Dashboard protegido: NO MODIFICAR /dashboard/*
+- Intervalo de reporte: 30 segundos
+- Comunicación: Archivos de estado
+AGENTE_LOGIN_2: INICIAR_ANALISIS
+FASE_ACTUAL: AGENTE_2_ANALIZANDO

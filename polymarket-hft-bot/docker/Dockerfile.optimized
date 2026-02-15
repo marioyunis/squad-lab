@@ -1,0 +1,27 @@
+# Dockerfile Multi-Stage para HFT Bot
+# Generado por Sofia Agent - 2026-02-14T23:14:33.430021
+
+FROM node:20-alpine AS builder
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci --only=production
+
+FROM node:20-alpine AS runner
+WORKDIR /app
+
+# Instalar Python para estrategias
+RUN apk add --no-cache python3 py3-pip
+
+# Copiar dependencias
+COPY --from=builder /app/node_modules ./node_modules
+
+# Copiar código
+COPY . .
+
+# Healthcheck
+HEALTHCHECK --interval=30s --timeout=3s \
+  CMD curl -f http://localhost:3001/health || exit 1
+
+EXPOSE 3001 3002
+
+CMD ["node", "src/polling-monitor.js"]

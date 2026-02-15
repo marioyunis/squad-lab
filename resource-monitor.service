@@ -1,0 +1,19 @@
+[Unit]
+Description=OpenClaw Resource Monitor
+After=network.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+Restart=always
+RestartSec=10
+User=root
+ExecStart=/root/.openclaw/workspace/resource-monitor.sh daemon
+StandardOutput=journal
+StandardError=journal
+
+# Variables de entorno
+Environment=PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+[Install]
+WantedBy=multi-user.target

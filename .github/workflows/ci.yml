@@ -1,0 +1,53 @@
+name: Squad Lab CI
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Setup Node.js
+      uses: actions/setup-node@v3
+      with:
+        node-version: '20'
+    
+    - name: Setup Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.11'
+    
+    - name: Lint Markdown
+      run: |
+        npm install -g markdownlint-cli
+        markdownlint docs/*.md || true
+    
+    - name: Validate JSON configs
+      run: |
+        for file in config/*.json; do
+          python3 -c "import json; json.load(open('$file'))" && echo "✅ $file válido"
+        done
+    
+    - name: Validate Docker Compose
+      run: |
+        docker-compose -f compose/docker-compose.agents.yml config > /dev/null && echo "✅ Docker Compose válido"
+    
+    - name: Check scripts executable
+      run: |
+        for script in scripts/*.sh; do
+          test -x "$script" && echo "✅ $script es ejecutable"
+        done
+
+  notify:
+    runs-on: ubuntu-latest
+    needs: validate
+    if: always()
+    steps:
+    - name: Notificar resultado
+      run: |
+        echo "CI completado: ${{ needs.validate.result }}"

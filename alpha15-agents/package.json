@@ -1,0 +1,42 @@
+{
+  "name": "alpha15-agents",
+  "version": "1.0.0",
+  "description": "Sistema Multi-Agente Autónomo Alpha-15 - Friday, Jarvis, Wanda, Fury, Manish",
+  "main": "orchestrator.js",
+  "scripts": {
+    "start": "node orchestrator.js",
+    "start:orchestrator": "node orchestrator.js",
+    "start:friday": "node agents/friday-worker.js",
+    "start:jarvis": "node agents/jarvis-worker.js",
+    "start:wanda": "node agents/wanda-worker.js",
+    "start:fury": "node agents/fury-worker.js",
+    "start:manish": "node agents/manish-worker.js",
+    "dev": "concurrently \"npm:start:manish\" \"npm:start:friday\" \"npm:start:jarvis\" \"npm:start:wanda\" \"npm:start:fury\"",
+    "logs": "tail -f logs/system-$(date +%Y-%m-%d).log",
+    "status": "curl -s http://localhost:9000/status | jq .",
+    "health": "curl -s http://localhost:9000/health | jq .",
+    "agents": "curl -s http://localhost:9000/agents | jq .",
+    "test": "echo 'Tests ejecutados por Fury' && node agents/fury-worker.js"
+  },
+  "keywords": [
+    "multi-agent",
+    "autonomous",
+    "orchestrator",
+    "hft",
+    "devops",
+    "frontend",
+    "qa",
+    "project-management"
+  ],
+  "author": "Alpha-15 Team",
+  "license": "MIT",
+  "dependencies": {
+    "ws": "^8.14.0"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

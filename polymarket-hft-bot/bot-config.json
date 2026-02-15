@@ -1,0 +1,22 @@
+{
+  "wallet": {
+    "address": "0x80c415e2952838724302873c88738f53e0557961",
+    "balance": 342.77
+  },
+  "trading": {
+    "initialCapital": 342.77,
+    "availableBalance": 342.77,
+    "riskLevel": "moderate",
+    "maxPositionSize": 50,
+    "maxDrawdown": 0.15,
+    "stopLoss": 0.05
+  },
+  "polymarket": {
+    "network": "polygon",
+    "apis": {
+      "clob": "https://clob.polymarket.com",
+      "gamma": "https://gamma-api.polymarket.com",
+      "websocket": "wss://ws-subscriptions-clob.polymarket.com"
+    }
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "proyecto": "LIVEFEED_POKEMON_GBC",
+  "coordinador": "AGENTE_COORDINADOR_LIVEFEED",
+  "timestamp_start": "2026-02-14T07:07:00Z",
+  "status": "INICIANDO",
+  "fase_actual": "FASE_1_FUNDAMENTOS",
+  "agentes": {
+    "sprite_artist": {
+      "nombre": "Sprite Artist",
+      "estado": "ESPERANDO_INICIO",
+      "progreso": 0,
+      "tareas": [
+        "Crear estructura carpetas sprites",
+        "Definir paleta GBC",
+        "Crear sprites base Pokémon (3-4)",
+        "Animaciones idle (2-4 frames)",
+        "Exportar PNG transparente"
+      ],
+      "tareas_completadas": [],
+      "bloqueos": [],
+      "archivos_trabajo": [
+        "public/sprites/pokemon/",
+        "public/sprites/animations/",
+        "public/sprites/palette-gbc.json"
+      ]
+    },
+    "frontend_livefeed": {
+      "nombre": "Frontend LiveFeed",
+      "estado": "ESPERANDO_INICIO",
+      "progreso": 0,
+      "tareas": [
+        "Crear componente LiveFeed.tsx",
+        "Crear estilos LiveFeed.css (GBC)",
+        "Crear hook useLiveFeed.ts",
+        "Integrar sprites Pokémon",
+        "Diseño responsive GBC"
+      ],
+      "tareas_completadas": [],
+      "bloqueos": [],
+      "archivos_trabajo": [
+        "src/components/LiveFeed.tsx",
+        "src/components/LiveFeed.css",
+        "src/hooks/useLiveFeed.ts",
+        "src/components/PokemonSprite.tsx"
+      ]
+    },
+    "conversation_tracker": {
+      "nombre": "Conversation Tracker",
+      "estado": "ESPERANDO_INICIO",
+      "progreso": 0,
+      "tareas": [
+        "Definir tipos conversation.ts",
+        "Crear conversationTracker.ts",
+        "Crear hook useConversations.ts",
+        "Lógica agrupación reuniones",
+        "Mock data conversaciones"
+      ],
+      "tareas_completadas": [],
+      "bloqueos": [],
+      "archivos_trabajo": [
+        "src/types/conversation.ts",
+        "src/lib/conversationTracker.ts",
+        "src/hooks/useConversations.ts"
+      ]
+    },
+    "kanban_coordinator": {
+      "nombre": "Kanban Coordinator",
+      "estado": "ESPERANDO_INICIO",
+      "progreso": 0,
+      "tareas": [
+        "Definir tipos kanban.ts",
+        "Crear KanbanBoard.tsx",
+        "Crear KanbanColumn.tsx",
+        "Crear KanbanCard.tsx",
+        "Integrar con Conversation Tracker"
+      ],
+      "tareas_completadas": [],
+      "bloqueos": ["Esperando tipos de Conversation Tracker"],
+      "archivos_trabajo": [
+        "src/types/kanban.ts",
+        "src/components/KanbanBoard.tsx",
+        "src/components/KanbanColumn.tsx",
+        "src/components/KanbanCard.tsx"
+      ]
+    }
+  },
+  "especificaciones_gbc": {
+    "paleta_colores": {
+      "fondo_claro": "#9BBC0F",
+      "fondo_oscuro": "#8BAC0F",
+      "verde_medio": "#306230",
+      "verde_oscuro": "#0F380F"
+    },
+    "resolucion": "160x144",
+    "pixel_art": true,
+    "colores_max_por_sprite": 8
+  },
+  "integracion": {
+    "estado": "PENDIENTE",
+    "componentes_listos": [],
+    "verificaciones": {
+      "calidad_visual_gbc": false,
+      "sprites_animados": false,
+      "tracking_conversaciones": false,
+      "funcionalidad_kanban": false,
+      "flujo_completo": false
+    }
+  },
+  "proximo_reporte": "2026-02-14T07:08:00Z",
+  "reportes_mario": []
+}

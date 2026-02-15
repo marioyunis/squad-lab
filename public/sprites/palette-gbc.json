@@ -1,0 +1,65 @@
+{
+  "palettes": {
+    "classic": {
+      "name": "Game Boy Classic",
+      "light": "#9BBC0F",
+      "midLight": "#8BAC0F",
+      "midDark": "#306230",
+      "dark": "#0F380F"
+    },
+    "blue": {
+      "name": "Game Boy Blue",
+      "light": "#A0C0FF",
+      "midLight": "#6080F0",
+      "midDark": "#3040A0",
+      "dark": "#081020"
+    },
+    "red": {
+      "name": "Game Boy Red",
+      "light": "#FFB0A0",
+      "midLight": "#F06050",
+      "midDark": "#A03020",
+      "dark": "#200808"
+    }
+  },
+  "sprites": [
+    {
+      "id": "pikachu",
+      "name": "Pikachu",
+      "type": "electric",
+      "width": 32,
+      "height": 32,
+      "frames": 2,
+      "frameDuration": 500
+    },
+    {
+      "id": "charmander",
+      "name": "Charmander",
+      "type": "fire",
+      "width": 32,
+      "height": 32,
+      "frames": 2,
+      "frameDuration": 500
+    },
+    {
+      "id": "squirtle",
+      "name": "Squirtle",
+      "type": "water",
+      "width": 32,
+      "height": 32,
+      "frames": 2,
+      "frameDuration": 500
+    },
+    {
+      "id": "bulbasaur",
+      "name": "Bulbasaur",
+      "type": "grass",
+      "width": 32,
+      "height": 32,
+      "frames": 2,
+      "frameDuration": 500
+    }
+  ],
+  "note": "Los sprites PNG deben colocarse en /public/sprites/pokemon/",
+  "format": "PNG con transparencia, 32x32px, máximo 8 colores"
+}

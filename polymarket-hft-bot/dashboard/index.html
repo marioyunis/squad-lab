@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polymarket HFT Bot Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="dashboard">
+        <header class="header">
+            <h1>🤖 Polymarket HFT Bot</h1>
+            <div class="status">
+                <span id="connection-status" class="status-indicator">🔴 OFFLINE</span>
+                <span id="wallet-balance">$342.77 USDC</span>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <div class="left-panel">
+                <div class="card">
+                    <h2>📊 Trading Stats</h2>
+                    <div class="stats-grid">
+                        <div class="stat">
+                            <span class="stat-label">Markets Monitored</span>
+                            <span class="stat-value" id="markets-count">0</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Opportunities Found</span>
+                            <span class="stat-value" id="opportunities-count">0</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Total P&L</span>
+                            <span class="stat-value" id="total-pnl">$0.00</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Active Positions</span>
+                            <span class="stat-value" id="positions-count">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2>🎯 Current Opportunities</h2>
+                    <div id="opportunities-list">
+                        <div class="no-opportunities">
+                            <p>🔍 Scanning for arbitrage opportunities...</p>
+                            <p>Markets are currently efficient</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="right-panel">
+                <div class="card">
+                    <h2>📈 Performance Chart</h2>
+                    <canvas id="performanceChart" width="400" height="200"></canvas>
+                </div>
+
+                <div class="card">
+                    <h2>🔄 Recent Activity</h2>
+                    <div id="activity-log">
+                        <div class="activity-item">
+                            <span class="timestamp">20:16:33</span>
+                            <span class="message">🔍 Scanning 20 markets...</span>
+                        </div>
+                        <div class="activity-item">
+                            <span class="timestamp">20:16:31</span>
+                            <span class="message">📊 Found 0 arbitrage opportunities</span>
+                        </div>
+                        <div class="activity-item">
+                            <span class="timestamp">20:16:29</span>
+                            <span class="message">✅ Bot monitoring active</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2>⚙️ Bot Control</h2>
+                    <div class="controls">
+                        <button id="start-btn" class="btn btn-primary">▶️ START BOT</button>
+                        <button id="stop-btn" class="btn btn-danger" disabled>⏹️ STOP BOT</button>
+                        <button id="refresh-btn" class="btn btn-secondary">🔄 REFRESH</button>
+                    </div>
+                    <div class="emergency-stop">
+                        <button id="emergency-stop" class="btn btn-emergency">🚨 EMERGENCY STOP</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>

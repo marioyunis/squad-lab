@@ -1,0 +1,25 @@
+# Dockerfile optimizado para bot HFT
+FROM python:3.11-slim as builder
+
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --user --no-cache-dir -r requirements.txt
+
+# Imagen final mínima
+FROM python:3.11-slim
+WORKDIR /app
+
+# Copiar dependencias desde builder
+COPY --from=builder /root/.local /root/.local
+ENV PATH=/root/.local/bin:$PATH
+
+# Copiar código
+COPY src/ ./src/
+COPY config/ ./config/
+
+# Healthcheck
+HEALTHCHECK --interval=30s --timeout=3s \
+  CMD python -c "import requests; requests.get('http://localhost:3001/health')" || exit 1
+
+EXPOSE 3001
+CMD ["python", "-m", "src.hft_bot"]

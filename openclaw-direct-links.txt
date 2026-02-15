@@ -1,0 +1,18 @@
+# OpenClaw Direct Access Links for Mario
+
+## Token
+baf29d2341f385b8628fd689a9bb0393145b17385a6d5c7b
+
+## Direct URLs with Token
+
+### HTTPS Proxy (Recommended)
+https://178.156.239.108:19790/?token=baf29d2341f385b8628fd689a9bb0393145b17385a6d5c7b
+
+### HTTP Proxy (Alternative) 
+http://178.156.239.108:19789/?token=baf29d2341f385b8628fd689a9bb0393145b17385a6d5c7b
+
+### Direct Gateway (Localhost only)
+http://localhost:18789/?token=baf29d2341f385b8628fd689a9bb0393145b17385a6d5c7b
+
+## Chat Session Direct Link
+https://178.156.239.108:19790/chat?session=main&token=baf29d2341f385b8628fd689a9bb0393145b17385a6d5c7b
